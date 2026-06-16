@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage[english, russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=5cm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\newcommand{\specialcell}[2][c]{%
+  \begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+\vspace*{13cm}
+\begin{center}
+\begin{longtable}{|c|c|}
+
+\multicolumn{2}{|c|}{\textbf{Продолжение следует...}}\\
+\hline
+\endfoot
+
+\hline
+\multicolumn{2}{|c|}{\textbf{Включая предыдущее...}}\\
+\endhead
+
+\endfirsthead
+\endlastfoot
+
+\hline
+№ & ФИО\\
+\hline
+1 & Абрамов Вадим Валерьевич\\
+\hline
+2 & Андреев Андрей Владиславович\\
+\hline
+3  & Базаров Аюр Леонидович\\
+\hline
+4 & Валиулин Тимур Муслимович\\
+\hline
+5 & Вьюков Ярослав Александрович\\
+\hline
+6 & Гудкова Алина Евгеньевна\\
+\hline
+7 & Забродин Вадим Алексеевич\\
+\hline
+8 & Затонский Александр Васильевич\\
+\hline
+9 & Катрук Артём Алексеевич\\
+\hline
+10 & Кичиигин Виталий Андреевич\\
+\hline
+11 & Ковалев Егор Юрьевич\\
+\hline
+12 & Лебедев Артём Андреевич\\
+\hline
+13 & Маряткин Артём Романович\\
+\hline
+14 & Окунев Кирилл Сергеевич\\
+\hline
+15 & Петров Иван Алексеевич\\
+\hline
+16 & Плешков Анатолий Олегович\\
+\hline
+17 & Сенькин Владимир Юрьевич\\
+\hline
+18 & Сивый Дмитрий Эдуардович\\
+\hline
+19 & Суворова Юлия Андреевна\\
+\hline
+\end{longtable}
+\end{center}
+\end{document}
