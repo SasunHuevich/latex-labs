@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage[english, russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{array,booktabs,arydshln,xcolor}
+\usepackage{makecell}
+\usepackage{dcolumn}
+\usepackage{tabularx}
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=5cm,
+left=2cm,
+right=2cm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\newcommand{\specialcell}[2][c]{%
+  \begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+\renewcommand{\arraystretch}{1.2}
+
+\newcommand\VRule[1][\arrayrulewidth]{\vrule width #1}
+
+\renewcommand{\labelitemi}{$\star$} % переопределение маркера для маркированного списка
+\renewcommand{\labelitemii}{$\Rightarrow$}
+
+\renewcommand{\theenumi}{\Roman{enumi}} % задаем стиль для счетчика нумерованного списка 1-го уровня в виде римских цифр
+\renewcommand{\theenumii}{\english{enumi}} % задаем стиль для счетчика нумерованного списка 1-го уровня в виде римских цифр
+
+\begin{document}
+Классические задачи ЛП:
+\begin{itemize}
+\item Задача о планировании производственной программы предприятия\\
+Для изготовления n видов продукции используется m видов ресурсов. 
+\begin{itemize}
+\item bi ( i = 1,2,3,...,m) — запасы каждого i-го вида ресурса
+\item aij ( i = 1,2,3,...,m; j=1,2,3,...,n) — затраты каждого i-го вида ресурса на производство единицы объема j-го вида продукции; aij –технологический коэффициент
+\item cj ( j = 1,2,3,...,n) — прибыль от реализации единицы объема j-го вида продукции
+\end{itemize}
+Требуется составить план производства продукции, который обеспечивает максимум прибыли при заданных ограничениях на ресурсы (сырье).
+\item Задача оптимального раскроя материалов
+Часто на практике приходится вести раскрой как рулонного, так и листового материала. Исходные параметры задачи следующие:\\
+\begin{itemize}
+\item Xj — количество рулонов, раскраиваемых по у-му варианту
+\item Ру — количество полос г-го размера, выкраиваемых из рулона поу-му варианту раскроя
+\item Cj — размер краевого отхода при раскрое рулона по у-му варианту
+\item cij — общее количество полос i-го размера, которое надо получить при раскрое.
+\end{itemize}
+Нужно получить минимум отходов. Запись в общем виде.
+\end{itemize}
+
+\begin{enumerate}
+\item Начало
+\begin{enumerate}
+
+\end{enumerate}
+\end{enumerate}
+\end{document}
