@@ -1,0 +1,98 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage[english, russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{array,booktabs,arydshln,xcolor}
+\usepackage{makecell}
+\usepackage{dcolumn}
+\usepackage{tabularx}
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=5cm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\newcommand{\specialcell}[2][c]{%
+  \begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+\renewcommand{\arraystretch}{1.2}
+
+\newcommand\VRule[1][\arrayrulewidth]{\vrule width #1}
+
+
+\begin{document}
+\begin{center}
+
+Таблица 1: Расходы\\
+
+\begin{tabularx}{0.34\textwidth}{!{\VRule[1.5pt]}p{2cm}!{\VRule[1.5pt]}p{2cm}!{\VRule[1.5pt]}}
+
+\Xhline{2pt}
+
+\textbf{Товары} & \textbf{Стоимость}\\
+
+\Xhline{2pt}
+
+\end{tabularx}
+
+\vspace{2pt}
+\begin{tabularx}{0.34\textwidth}{!{\VRule[1.5pt]}p{2cm}!{\VRule[1.5pt]}D{.}{.}{3}!{\VRule[1.5pt]}}
+
+\Xhline{2pt}
+
+Вода & 114.99 \\
+
+\Xhline{2pt}
+
+Хлеб & \qquad \quad \!\!\: 54.9\\
+
+\Xhline{2pt}
+
+Булочки & 105.99\\
+
+\Xhline{2pt}
+
+Молоко & 82.99\\
+
+\Xhline{2pt}
+
+\end{tabularx}
+\end{center}
+
+\begin{center}
+Таблица 2: Авторское содержание\\
+\end{center}
+\begin{minipage}{0.4\textwidth}
+\begin{tabular}{|c|c|}
+\hline
+05.09 & Введение в UML\\
+\hline
+12.09 & Диаграммы классов\\
+\hline
+19.09 & Уточнение отношений ассоциации\\
+\hline
+26.09 & Введение в тестирование\\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+\begin{tabular}{|c|c|}
+\hline
+03.10 & Подготовка тест-кейсов\\
+\hline
+10.10 & Виды тестирования\\
+\hline
+17.10 & Введение в Selenium WebDriver\\
+\hline
+\end{tabular}
+\end{minipage}
+\end{document}
