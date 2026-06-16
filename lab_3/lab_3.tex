@@ -1,0 +1,315 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[english,russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{geometry}
+
+\usepackage{graphicx}%Вставка картинок правильная
+\usepackage{float}%"Плавающие" картинки
+\usepackage{wrapfig}%Обтекание фигур (таблиц, картинок и прочего)
+
+\usepackage[17pt]{extsizes}
+\geometry{
+legalpaper,
+top = 3mm,
+left = 15mm,
+right = 10mm,
+bottom = 15mm
+}
+
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+\setcounter{page}{237}
+
+\begin{document}
+\leftskip=1.5cm \textbf{Пример 30.7.} Найти $ \displaystyle \int \, ln \,  x \, dx.$
+%\vspace{0.4cm}
+
+
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-2.8ex}
+\includegraphics[width=\linewidth]{img/dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Решение: Пусть $\begin{bmatrix}
+u = ln \, x & \Rightarrow & du = \frac{1}{x} \, dx\\
+d\nu = dx & \Rightarrow & \nu=x \quad \; \,
+\end{bmatrix}$
+. Поэтому
+%\vspace{0.4cm}
+
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{0.7cm}
+\leftskip=-2cm
+\includegraphics[width=\linewidth]{img/black_dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} \leftskip=2cm $$\int \, ln \, x \, dx = x  \cdot ln \, x - \int{ x \cdot \frac{1}{x} \, dx} = x  \cdot ln \, x - x + C.$$
+
+
+%\vspace{0.8cm}
+
+
+
+\leftskip=1.5cm \textbf{Пример 30.8.} Найти $\displaystyle \int x^2 e^x \, dx$
+
+%\vspace{0.4cm}
+
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-2.8ex}
+\includegraphics[width=\linewidth]{img/dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Решение: Пусть $\begin{bmatrix}
+u = x^2 \qquad \! & \Rightarrow & du = 2x \, dx\\
+d\nu = e^x \, dx & \Rightarrow & \nu=e^x \qquad
+\end{bmatrix}$
+. Поэтому
+%\vspace{0.4cm}
+
+$$ \int \, x^2 e^x \, dx = x^2 e^x - 2 \, \int \, e^x \, \cdot \, x \, dx \eqno(30.2)$$
+%\vspace{0.4cm}
+
+Для вычисления интеграла  $ \displaystyle \int \, e^x \, dx$ снова применим метод интегрирования по частям:
+$ u = x, \, d\nu = e^x \, dx \Rightarrow du = dx, \, \nu = e^x.$ Значит,
+$$ \int \, e^x \, \cdot \, x \, dx = x \, \cdot \, e^x - \int \, e^x \, dx = x \, \cdot \, e^x - e^x + C. \eqno(30.3)$$
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{-2.5ex}
+\includegraphics[width=\linewidth]{img/black_dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Поэтому (см. (30.2)) $ \displaystyle \int \, x^2 e^x \, dx = x^2 e^x - 2(x \, \cdot \, e^x - e^x + C).$
+
+\leftskip=1.5cm \textbf{Пример 30.9.} Найти $ \displaystyle \int \, arctg \, x \, dx.$
+
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-2.8ex}
+\includegraphics[width=\linewidth]{img/dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Решение: Пусть $\begin{bmatrix}
+u = arctg \, x & \Rightarrow & du = \frac{1}{1 + x^2} \, dx\\
+d\nu = dx \quad \, & \Rightarrow & \nu=x \qquad \quad
+\end{bmatrix}$
+. Поэтому
+
+\leftskip=2cm $$\int \, arctg \, x \, dx = x \, \cdot \, arctg \, x - \int \, \frac{x}{1 + x^2} \, dx = x \, \cdot \, arctg \, x - \frac{1}{2} \, \int \, \frac{d(1 + x^2)}{1 + x^2}=$$
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{0.7cm}
+\leftskip=-8cm
+\includegraphics[width=\linewidth]{img/black_dot.png}
+\label{fig:somelabel}\end{wrapfigure} \leftskip=8cm $$\qquad \qquad \qquad \qquad \qquad \qquad \qquad = x \, arctg \, x - \frac{1}{2} \, ln(1 + x^2) + C.$$
+
+\leftskip=0cm \subsection*{§31. ИНТЕГРИРОВАНИЕ РАЦИОНАЛЬНЫХ \\ ФУНКЦИЙ}
+\subsection*{31.1 Понятия о рациональных функциях}
+
+\textbf{Многочлен (некоторые сведения справочного характера)} 
+
+\leftskip=1.5cm функция вида
+$$P_n (x) = a_0 x^n + a_1 x^{n-1} + . \, . \, . + a_{n-1} x + a_n \, , \eqno(31.1)$$
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.06\linewidth} 
+\vspace{-2.8ex}
+\leftskip=-1.5cm
+\includegraphics[width=\linewidth]{img/arrow.png}
+\label{fig:somelabel}
+\end{wrapfigure} \leftskip=1.5cm \!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\! где $n \, -$ натуральное число, $a_i \, (i = 0, 1, .\,.\,., n) \, -$ постоянные коэф-\\
+ фициенты, называется \textbf{многочленом}(или \textbf{целой рациональной}
+ 
+  
+\leftskip=0cm \, \textbf{функцией}). Число $n$ называется \textbf{степенью} многочлена.
+
+\newpage
+
+\begin{wrapfigure}[1]{l}{0.06\linewidth} 
+\vspace{-1ex}
+\leftskip=-1.5cm
+\includegraphics[width=\linewidth]{img/arrow.png}
+\label{fig:somelabel}
+\end{wrapfigure} \leftskip=1.5cm  \!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\! \textbf{Корнем многочлена} (31.1) называется такое значение $x_0$ (во-
+обще говоря, комплексное) переменной $x$, при котором многочлен
+
+
+\leftskip=0cm обращается в нуль, т. е. $P_n (x_0) = 0.$
+
+
+
+
+\begin{wrapfigure}[1]{l}{1\linewidth} 
+\vspace{-8.5cm}
+\includegraphics[width=\linewidth]{img/pict.png}
+\label{fig:somelabel}
+\end{wrapfigure}
+ \, \\
+  \, \\
+
+
+\leftskip=0.5cm \vspace{-1.5cm} \textbf{Теорема 31.1.} Если $x_1$ есть корень многочлена $P_n (x)$, то многочлен \\
+делится без остатка на $x-x_1$, т. е.
+$$ \qquad\qquad\qquad\qquad\, P_n (x) = (x - x_1) \, \cdot \, p_{n - 1} (x), \qquad\qquad\qquad\qquad\,  (31.2)$$
+где $P_{n - 1} (x) \, - \,$ многочлен степени $(n -1)$.
+
+\vspace{1.2cm}
+\leftskip=0cm \qquad Возникает вопрос: всякий ли многочлен имеет корень? Положительный ответ на этот вопрос дает следующее утверждение.
+
+\begin{wrapfigure}[1]{l}{1\linewidth} 
+\vspace{-8.5cm}
+\includegraphics[width=\linewidth]{img/pict1.png}
+\label{fig:somelabel}
+\end{wrapfigure}
+ \, \\
+  \, \\
+
+
+\leftskip=0.5cm \vspace{-1.5cm} \textbf{Теорема 31.2 (основная теорема алгебры).} Всякий многочлен \\
+$n$-й степени $(n > 0)$ имеет по крайней мере один корень, действи-\\
+тельный или комплексный
+  
+  
+\vspace{1.2cm}
+\leftskip=0cm \qquad Доказательство этой теоремы мы не приводим.\\
+\qquad Пользуясь основной теоремой алгебры, докажем теорему о разложении многочлена на линейные множители.
+
+\begin{wrapfigure}[1]{l}{1\linewidth} 
+\vspace{-8.5cm}
+\includegraphics[width=\linewidth]{img/pict.png}
+\label{fig:somelabel}
+\end{wrapfigure}
+ \, \\
+  \, \\
+
+
+\leftskip=0.5cm \vspace{-1.5cm} \textbf{Теорема 31.3.} Всякий многочлен $P_n (x)$  можно представить в виде
+$$ \qquad\qquad\quad P_n (x) = a_0 (x - x_1)(x - x_2) \,.\,.\,.\, (x - x_n), \qquad\qquad\quad\ (31.3)$$
+где $x_1, x_2, \,.\,.\,.\,, x_n -$ корни многочлена, $a_0 -$ коэффициент многочле-\\
+на при $x^n$.
+
+
+\vspace{1.2cm}
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-2.8ex}
+\includegraphics[width=\linewidth]{img/quad.png}
+\label{fig:somelabel}
+\end{wrapfigure} Рассмотрим  многочлен (31.1). По теореме 31.2 он имеет корень. Обозначим его через $x_1$. Тогда имеет место соотношение (31.2). А так как $P_{n - 1} (x) \, -$ также многочлен, то он имеет корень. Обоначим его через $x_2$. Тогда $P_{n - 1} (x) = (x - x_2) \, \cdot \, P_{n - 2} (x)$, где $P_{n-2} (x) \, -$ многочлен $(n - 2)$-й степени. Следовательно, $P_n (x) = (x -x_1)(x - x_2)P_{n - 2} (x)$.
+
+
+\leftskip=1cm Продолжая этот процесс, получим в итоге:
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{0.1cm}
+\leftskip=-2cm
+\includegraphics[width=\linewidth]{img/black_quad.png}
+\label{fig:somelabel}\end{wrapfigure} \leftskip=2cm $$P_n(x) = a_0 (x - x_1) (x - x_2) \,.\,.\,.\, (x - x_n).$$
+
+
+\leftskip=0cm
+\begin{wrapfigure}[1]{l}{0.06\linewidth} 
+\vspace{-3ex}
+\leftskip=-1cm
+\includegraphics[width=\linewidth]{img/arrow.png}
+\label{fig:somelabel}
+\end{wrapfigure} \leftskip=1cm  \!\!\!\!\!\!\!\!\!\!\!\!\!\!\! Множители $(x - x_1)$ в равенстве (31.3) называются \textbf{линейными}
+
+
+\, \textbf{множителями}.
+
+
+\, \\
+\leftskip=1cm \textbf{Пример 31.1.} Разложить многочлен $P_3 (x) = X^3 - 2x^2 - x + 2$ на
+
+
+\leftskip=0cm множители.
+
+\newpage
+
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-0.8ex}
+\includegraphics[width=\linewidth]{img/dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Решение: Многочлен $P_3 (x) = x^3 - 2x^2 - x + 2$ обращается в нуль при $x = -1,\, x = 1,\, x = 2$. Следовательно,
+\\
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{-0.6cm}
+\leftskip=-4cm
+\includegraphics[width=\linewidth]{img/black_dot.png}
+\label{fig:somelabel}\end{wrapfigure} \leftskip=4cm $x^3 - 2x^2 - x + 2 = (x + 1)(x - 1)(x - 2)$.
+
+
+\vspace{1.2cm}
+\leftskip=0cm \qquad \textbf{Пример 31.2.} Представить выражение $x^3 - x^2 + 4x - x$ в виде произведения линейных множителей.
+\\
+
+
+\leftskip=0cm 
+\begin{wrapfigure}[1]{l}{0.03\linewidth} 
+\vspace{-3ex}
+\includegraphics[width=\linewidth]{img/dot.png}
+\label{fig:somelabel}
+\end{wrapfigure} Решение: Легко проверить, что\\
+
+\begin{wrapfigure}[1]{r}{0.03\linewidth} 
+\vspace{-0.6cm}
+\leftskip=-4cm
+\includegraphics[width=\linewidth]{img/black_dot.png}
+\label{fig:somelabel}\end{wrapfigure} \leftskip=4cm $x^3 - x^2 + 4x - 4 = (x -1) (x - 2i)(x + 2i)$.
+\\
+
+\leftskip=0cm \qquad Если в разложении многочлена (31.3) какой-либо корень встретился k раз, то он называется \textbf{корнем кратности $k$}. В случае $k = 1$ (т. е. корень встретился один раз) корень называется \textbf{простым}.
+
+
+\qquad Разложение многочлена (31.3) можно записать в виде
+$$P_n (x) = a_0 {(x - x_1)}^{k_1} \, \cdot \, {(x - x_2)}^{k_2} \,.\,.\,.\, {(x - x_r)}^{k_r}, \eqno(31.4)$$
+
+если корень $x_1$ имеет кратность $k_1$, корень $x_2 \, - $ число различных корней.
+
+
+\qquad Например, разложение
+$$P_8 (x) = (x - 3) (x + 1) (x - 4) (x - 3) (x  -3) x (x - 4) (x - 3)$$
+можно записать так:
+$$P_8 (x) = {(x - 3)}^4 \, \cdot \, (x + 1) \, \cdot \, {(x - 4)}^2 \, \cdot \, x.$$
+\qquad Пользуясь теоремой 31.3, можно доказать следующие утверждения.
+
+\begin{wrapfigure}[1]{l}{1\linewidth} 
+\vspace{-8.5cm}
+\includegraphics[width=\linewidth]{img/pict2.png}
+\label{fig:somelabel}
+\end{wrapfigure}
+ \, \\
+  \, \\
+  
+  
+\leftskip=0.5cm \vspace{-1.5cm} \textbf{Теорема 31.4.} Если многочлен $P_n (x) = a_0 x^n + a_1 x^{n -1} + \,.\,.\,.\, + a_n$ \\
+тождественно равен нулю, то все его коэффициенты равны нулю.
+
+
+\vspace{1.2cm}
+\leftskip=0cm
+\begin{wrapfigure}[1]{l}{1\linewidth} 
+\vspace{-8.5cm}
+\includegraphics[width=\linewidth]{img/pict1.png}
+\label{fig:somelabel}
+\end{wrapfigure}
+ \, \\
+  \, \\
+  
+  
+\leftskip=0.5cm \vspace{-1.5cm} \textbf{Теорема 31.5.} Если два многочлена тождественно равны друг другу, то коэффициенты одного многочлена равны соответствующим коэф-\\
+фициентам другого
+
+
+\vspace{1.2cm}
+\leftskip=0cm \qquad Например, если $ax^3 + bx^3 + cx + d \equiv x^3 - 3x^2 + 1$, то $a = 1, b = -3, c = 0, d = 1.$
+
+\end{document}
