@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage[english, russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{multicol}
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=5cm,
+right=4.5cm,
+bottom=7.2cm,
+left=4.5cm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+
+\begin{document}
+\qquad Несмотря на то, что $4 \times 4 = 16$,  самой популярной формулой является следующая:
+$$\text{Площадь треугольника = }\frac{b \, \cdot \, h}{2}. \eqno(1)$$
+
+
+\qquad Математики часто используют интеграл:
+$$\int e^{x^2} dx.$$ 
+
+
+Этот интеграл \textit{неберущийся}. Проще решить систему линейных уравне- \\
+ний. Например, такую:
+$$2x + 3y + 6z = 4 \eqno(2)$$
+\vspace{-0.5cm}
+$$\qquad \quad 2y + 5z = -2 \eqno(3)$$
+\vspace{-0.5cm}
+$$\quad x - y + 4z = 1. \eqno(4)$$
+
+
+Эта же система может быть переписана в следующей форме:
+$$\begin{bmatrix}
+2 & 3 & -6 & 4 \\
+0 & 2 & 5 & -2 \\
+1 & -1 & 4 & 1
+\end{bmatrix}.$$
+
+
+\qquad Последняя колонка в предыдущей матрице особая и ее можно выделить:
+$$\left[
+\begin{array}{ccc|c}
+2 & 3 & -6 & 4 \\
+0 & 2 & 5 & -2 \\
+1 & -1 & 4 & 1 \\
+\end{array}
+\right]$$
+
+\vspace{3cm}
+\qquad Расположенные ниже формулы очень важны, поэтому их следует разместить в две колонки. Причем, они должны располагаться в самом низу страницы (последней строчкой). 
+\begin{multicols}{2}
+$$\qquad\qquad\qquad A = \pi r^2$$
+\vspace{0cm}
+$$\quad\!\!\! \!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\! A = x^2 \eqno(5)$$
+\end{multicols}
+\vspace{-1.2cm}
+\begin{multicols}{2}
+$$\qquad\qquad\qquad C_A = 2 \pi r$$
+\vspace{0cm}
+$$\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\! P_A = 4x \eqno(6)$$
+\end{multicols}
+\newpage
+\end{document}
