@@ -1,0 +1,95 @@
+\documentclass[a5paper, openany]{book}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{esint}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usepackage{bigints}
+\usepackage{zref-totpages}
+\usepackage{tocloft}
+\usepackage{wrapfig}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{atbegshi}
+\usepackage{lipsum}
+\usepackage{etoolbox}
+\usepackage{chngcntr}
+\usepackage{everyshi}
+\usepackage{tabu}
+\usepackage{style}
+\usepackage[T2A, T1]{fontenc}
+\usepackage[english, russian]{babel}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[backend=biber,style=gost-numeric,sorting=none]{biblatex}
+\usepackage{fancyhdr}
+\usepackage[xindy]{imakeidx}
+\usepackage{appendix}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{framed}
+\usepackage{enumitem}
+\usepackage{afterpage}
+\makeindex[program=texindy, options= -L russian -C utf8]
+
+\usepackage{caption}
+\usepackage{chngcntr}
+
+\counterwithin{figure}{section} 
+\counterwithin{table}{section} 
+\counterwithin{equation}{section} 
+
+\newbool{removepage} 
+\booltrue{removepage} 
+%\captionsetup[table]{format=plain, labelsep=period, justification=raggedright, singlelinecheck=false}
+
+\renewcommand{\thesection}{\arabic{section}}
+\addbibresource{lit.bib}
+
+\begin{document}
+\input{title_page}
+\pagestyle{fancy}
+\fancyhead{}
+
+
+
+\fancyhead[LO]{\footnotesize Оптимальное управление...}
+\fancyhead[RE]{\footnotesize А.В. Аргучинцев}
+\input{him_rect}
+
+
+
+\fancyhead[LO]{\footnotesize Примеры функций...}
+\fancyhead[RE]{\footnotesize С.А. Литвиненко}
+\input{prim_func}
+
+
+
+\fancyhead[LO]{\footnotesize Spring boot...}
+\fancyhead[RE]{\footnotesize Р. И. Ибраимов}
+\input{spring_boot}
+
+
+
+\fancyhead[LO]{\footnotesize Сравнение методов...}
+\fancyhead[RE]{\footnotesize Е.А. Перевозчикова}
+\input{sr_met}
+
+\fancyhead[LO]{\footnotesize Вариационное условие...}
+\fancyhead[RE]{\footnotesize А. В. Аргучинцев}
+\input{var_us}
+
+\renewcommand{\indexname}{Авторский указатель}
+\printindex
+\newpage
+
+\input{not_title_page}
+
+\end{document}

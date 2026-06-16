@@ -1,0 +1,103 @@
+\NeedsTeXFormat{LaTeX2e}
+
+\RequirePackage{graphicx} 
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T2A,T1]{fontenc}
+\RequirePackage[english, russian]{babel}
+\RequirePackage{setspace}
+\RequirePackage{multicol}
+\RequirePackage{multirow}
+\RequirePackage{mathtools}
+\RequirePackage{lastpage}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{longtable}
+\RequirePackage{caption}
+\RequirePackage{amsthm}
+\RequirePackage{boldline} 
+\RequirePackage{tabularx}
+\RequirePackage{xparse}
+\RequirePackage{fancyhdr}
+\RequirePackage{siunitx}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{rotating}
+\RequirePackage{titlesec}
+\RequirePackage{amsthm}
+\RequirePackage{wrapfig}
+\RequirePackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\RequirePackage{listings}
+\RequirePackage{csquotes}
+\RequirePackage{appendix}
+\RequirePackage{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{lemma}{Лемма}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{corollary}{Следствие}
+\newtheorem{note}{Замечание}
+
+
+%----------Размеры текста
+\setlength{\textwidth}{11cm}
+\setlength{\textheight}{17cm}
+
+%----------Заголовки
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{10pt}{\huge}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\normalize}{\thesubsection}{1em}{}
+
+%----------Библиография 
+\renewenvironment{thebibliography}[1]
+{\subsection*{\bibname}%
+    \list{\@biblabel{\@arabic\c@enumiv}}%
+    {\settowidth\labelwidth{\@biblabel{#1}}%
+        \leftmargin\labelwidth
+        \advance\leftmargin\labelsep
+        \@openbib@code
+        \usecounter{enumiv}%
+        \let\p@enumiv\@empty
+        \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+    \sloppy
+    \clubpenalty4000
+    \@clubpenalty \clubpenalty
+    \widowpenalty4000%
+    \sfcode`\.\@m}
+{\def\@noitemerr
+    {\@latex@warning{Empty `thebibliography' environment}}%
+    \endlist}
+
+%---------- Для добавления авторов
+\newcommand{\myauthor}[1]{%
+    \par\medskip\noindent\textbf{\fontsize{16}{19}\selectfont #1}\par\medskip
+    \addcontentsline{toc}{section}{#1}
+}
+
+%---------- Кружок вокруг цифры добавяет там на 1 рисунке было
+\newcommand{\circled}[1]{%
+  \tikz[baseline=(char.base)]\node[draw, shape=circle, inner sep=1pt] (char) {#1};}
+
+\lstset{
+  frame=none,          % Рамка вокруг кода
+  rulecolor=\color{black}, % Цвет рамки - черный
+  basicstyle=\ttfamily,
+  title=\lstname,
+  breaklines=true
+}
+%----------Настройка подписей к листингам
+\renewcommand{\lstlistingname}{Листинг} % Задаем "Листинг" вместо "Listing" в подписях
+\crefname{lstlisting}{Листинг}{Листинги} % "Листинг" в ссылках на один элемент и "Листинги" для множественных
+\Crefname{lstlisting}{Листинг}{Листинги} % Для ссылок с заглавной буквы
+
+\renewcommand{\lstlistingname}{Листинг} % Название "Листинг" для заголовков
+
+% Определяем команду для ссылок на листинг с текстом "Листинг"
+\newcommand{\rlistref}[1]{Листинг~\ref{#1}}
+
+\endinput

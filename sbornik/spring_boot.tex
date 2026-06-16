@@ -1,0 +1,177 @@
+\begin{refsection}
+\chapter*{Spring boot: создание тестов для Spring MVC контроллеров}
+\addcontentsline{toc}{chapter}{Spring boot: создание тестов для Spring MVC контроллеров}
+\myauthor{Р. И. Ибраимов}
+\myauthor{А. Б. Джемалетдинов}
+\myauthor{А. А. Шевченко}
+\index{Р. И. Ибраимов}
+\index{А. Б. Джемалетдинов}
+\index{А. А. Шевченко}
+\setcounter{section}{0}
+\setcounter{lstlisting}{0}
+
+
+\section{Постановка проблемы}
+
+Создание различного рода веб-приложений
+на основе фреймворка Spring Boot подразумевает достаточную сложность
+проекта, ввиду большого количества классов и задач, которые они решают. Нельзя быть твёрдо быть уверенным, что спустя 3–6 месяцев или даже
+год разработанное приложение будет работать так, как изначально задумывалось, возвращать корректные данные на запросы и не возникнет каких-либо конфликтов после доработки или изменения тех или иных функциональных модулей.
+
+\textbf{Цель статьи} – рассмотреть применение современных инструментов
+для создания тестов для проверки Spring MVC контроллеров.
+
+\section{Изложение основного материала}
+
+В быстро прогрессирующем мире современной разработки программного обеспечения скорость развёртывания и быстрый запуск рабочего прототипа приложения становятся все
+более важными вопросами. Но не следует забывать, что каким бы тщательно продуманным не был написанный код, результаты его работы не
+всегда предсказуемы в тех или иных ситуациях, особенно если входные
+данные для приложения не являются корректными. В этом случае в положении риска безопасность всего приложения. Не редко внештатная ситуация при обработке данных оборачивается для приложения фатальными
+ошибками и экстренными завершениями при исполнении.
+
+Для того чтобы решить сложившуюся проблему и обезопасить работу своего приложения от любых внештатных ситуаций необходимо проверить все элементы ещё на этапе разработки. Однако разворачивать приложение, а после вручную вносить заведомо внештатные данные в программу, в надежде отследить её поведение, не всегда целесообразно. Намного проще сделать это программно, написав так называемые тесты, которые смогут проверить отдельные его части (к примеру, отдельные
+функции). Таким образом, можно убедиться, что разработчик получает
+ожидаемые выходные данные при вводе каких-либо нестандартных входных значений. Тесты помогают убедиться, что приложение не просто хорошо написано и выглядит красиво, но и достаточно стабильно и свободно от ошибок, насколько это возможно.
+
+Рассмотрим тесты для проверки стандартного веб-приложения и
+убедимся в работоспособности RESTful ссылок, которые используются
+при работе с API приложения. В качестве тестируемого приложения будет
+использован проект, сгенерированный с помощью инструмента Spring
+Initializr. Данный вид тестирования слегка отличается от так называемого
+Unit-тестирования тем, что тестируется полностью развёрнутое вебприложение. В противном случае, проверить API ссылки не получится,
+так как неработающее приложение не сможет обрабатывать запросы по
+тем или иным ссылкам и привязать их обработку к тем или иным контроллерам. Д
+
+Итак, после создания проекта (назовём его BookPub), автоматически
+Spring Boot создаст папку для тестов по пути \newline
+src/test/java/org/test/bookpub.
+
+Это будет Java-файл BookPubApplicationTests.java (\rlistref{BookPubApplicationTests.java}).
+
+\newpage
+
+\captionof{lstlisting}{Файл BookJUnit4ClassRunner.class}
+\begin{framed}
+\vspace{-20pt}
+\begin{lstlisting}[label={BookPubApplicationTests.java}]
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes =
+BookPubApplication.class)
+public class BookPubApplicationTests {
+    @Test
+    public void contextLoads() {
+    ...
+ }
+\end{lstlisting}
+\end{framed}
+Также в конфигурационном файле сборщика (Gradle или Maven)
+должна присутствовать зависимость "org.springframework.boot:spring-bootstarter-test", обеспечивающая разработчика всеми необходимыми библиотеками.
+
+Далее, необходимо расширить функциональность класса для проведения тестов и добавить в него код (\rlistref{lst2}).
+
+\captionof{lstlisting}{Расширение функциональности класса}
+\begin{framed}
+\vspace{-20pt}
+\begin{lstlisting}[label={lst2}]
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes =
+BookPubApplication.class)
+@WebIntegrationTest("server.port:0")
+public class BookPubApplicationTests {
+    @Autowired
+    private WebApplicationContext context;
+    @Autowired
+    private BookRepository repository;
+    @Value("${local.server.port}")
+    private int port;
+    private MockMvc mockMvc;
+    private RestTemplate restTemplate = new
+    TestRestTemplate();
+    @Before
+    public void setupMockMvc() {mockMvc =
+MockMvcBuilders
+.webAppContextSetup(context).build();
+}
+    @Test
+    public void contextLoads() {
+    assertEquals(1, repository.count());
+    }
+    @Test
+    public void webappBookIsbnApi() {
+    Book book =
+    restTemplate.getForObject("http://localhost:" + port +
+    "/books/978-1-78528-415-1", Book.class);
+    assertNotNull(book);
+    assertEquals("Packt", book.getPublisher().getName());
+    }
+    @Test
+    public void webappPublisherApi() throws Exception {
+
+mockMvc.perform(get("/publishers/1")).andExpect(status().isOk(
+)).andExpect(content().contentType(MediaType.parseMediaType("a
+pplication/hal+json"))).andExpect(content().string(containsStr
+ing("Packt"))).andExpect(jsonPath("$.name").value("Packt"));
+    }
+}
+\end{lstlisting}
+\end{framed}
+
+Для запуска теста в терминале необходимо прописать команду
+"./gradlew clean test" для сборщика Gradle или команду "./mvnw clean test"
+для сборщика Maven. В окне терминала появятся результаты тестирования. Для более наглядного отображения результатов можно воспользоваться сгенерированным файлом по пути build/reports/tests/index.html, который, при открытии в браузере, отобразит информацию о прохождении
+тестов в более наглядном виде (рисунок 1). 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{pictures/pic7.png}
+  \caption*{Рисунок 1. Сгенерированный файл}
+\end{figure}
+
+Для получения более подробной информации о длительности и результате прохождения теста каждой функцией следует нажать на класс
+org.test.bookpub.BookPubApplicationTests (рисунок 2).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{pictures/pic8.png}
+  \caption*{Рисунок 2. Подробная генерация}
+\end{figure}
+
+Рассмотрим более детальный порядок действий, который представлен в листингах 1, 2 теста:
+
+\begin{enumerate}
+    \item Аннотация @RunWith (SpringJUnit4ClassRunner.class) – это стандартная аннотация, которую необходимо сконфигурировать для использования SpringJUnit4ClassRunner, обеспечивающего работу фреймворка
+Spring Test Context. 
+    \item Аннотация @SpringApplicationConfiguration используется для
+конфигурирования работы контекста приложения.
+    \item Аннотация @WebIntegrationTest("server.port:0") определяет условие того, что приложение должно быть полностью инициализировано до
+запуска тестов.
+    \item Аннотация @Autowired позволяет подключать нужные разработчикам зависимости для работы теста. В данном случае, был подключён
+класс для работы с базой данных BookRepository.
+    \item Далее был создан тест contextLoads(), который «оговаривает» успешное соединение с базой и содержание в ней одной записи (одной книги).
+    \item Следующий тест позволяет удостовериться в том, что разрабатываемое веб-приложение отвечает корректно на запрос по ссылке и передает объект, как и ожидается. Также, можно внести некоторые изменения в
+имя файла.
+    \item В третьем тесте происходит проверка того, правильно ли сохранился объект после внесённых в него изменений во втором тесте.
+\end{enumerate}
+
+\section{Выводы}
+
+С ростом масштабов разрабатываемых продуктов повышается уровень их сложности и, следовательно, повышается вероятность
+ошибок в тех или иных местах программы. Чтобы обезопасить себя и удостовериться в том, что программа ведёт себя правильно в тех или иных
+обстоятельствах, хороший программист обязан писать тесты для своего
+программного обеспечения и тогда, даже спустя большой промежуток
+времени, за несколько минут и без особого труда, можно будет оценить,
+правильно ли работает то или иное приложение.
+
+\nocite{SpringNet}
+\nocite{ExpertOneOnOne}
+\nocite{SpringData}
+\nocite{Bower}
+\nocite{SpringBoot}
+\nocite{OAuth}
+\nocite{ORM}
+\nocite{Maven1}
+\nocite{ApacheMaven}
+\nocite{ApacheKafka}
+\newpage
+\printbibliography[heading=subbibliography]
+\end{refsection}
