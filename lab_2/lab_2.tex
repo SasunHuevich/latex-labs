@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[english,russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{geometry}
+
+\usepackage[20pt]{extsizes}
+\geometry{
+a4paper,
+top = 5mm,
+left = 15mm,
+right = 10mm,
+bottom = 5mm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\begin{document}
+
+Обозначим \quad соответственно \quad через \quad С($m_{1}$, ..., $m_{s}$) \quad и \newline $C_1$($m_1$, ..., $m_{s^\prime}$) коэффициенты Фурье функций ƒ($x_1$, ..., $x_s$) и $\phi$($x_1$, ..., $x_{s^\prime}$). Тогда из равенства \newline
+ƒ($x_1$, ..., $x_s)$ = $\overset{\infty}{\underset{m_1, ..., m_{s}=-\infty}{\Sigma}}$ C($m_1$, ..., $m_s$) $e^{2nl(m_1 x_1+...+m_s x_s)}$ = 
+
+\leftskip=1.2cm = $\overset{\infty}{\underset{m_1, ..., m_{s^\prime}=-\infty}{\Sigma}}$
+$\left[  \overset{\infty}{\underset{m_{s^\prime}+1, ..., m_s=-\infty}{\Sigma}} C(m_1,...,m_s) \times \right.$
+
+
+\leftskip=4.1cm $\left. \times e^{2\pi l(m_{{s^\prime}+1x_{s^\prime}+1}+...+m_s x_s)} \right] e^{2\pi l(m_1 x_1+...+m_{s^\prime} x_{s^\prime})}$
+
+
+\leftskip=0cm следует, что
+\newline
+$C_1(m_1,...,m_{s^\prime})=$
+
+
+\leftskip=1.2cm $=\overset{\infty}{\underset{m_{s^\prime}+1, ..., m_s=-\infty}{\Sigma}} C(m_1,...,m_{s^\prime})e^{2\pi l(m_{{s^\prime}+1x_{s^\prime}+1}+...+m_s x_s)}.$
+
+
+\leftskip=0cm Отсюда, пользуясь тем, что
+
+
+\leftskip=4.1cm $|C(m_1,...,m_s)|\leq \frac{C}{{({{\overline{m}_1}}...{\overline{m}_s})}^\alpha} ,$
+
+
+\leftskip=0cm получим оценку \newline
+$|C(m_1,...,m_{s^\prime})|\leq \overset{\infty}{\underset{m_{s^\prime}+1, ..., m_s=-\infty}{\Sigma}} |C(m_1,...,m_s)|\leq$ \newline
+$\leq \frac{C}{{({{\overline{m}_1}}...{\overline{m}_s})}^\alpha} \overset{\infty}{\underset{m_{s^\prime}+1, ..., m_s=-\infty}{\Sigma}} \frac{1}{{({{\overline{m}_{s^\prime+1}}}...{\overline{m}_s})}^\alpha} = O(({{{\overline{m}_1}}...{\overline{m}_{s^\prime}})}^{-\alpha}),$
+
+
+равносильную утверждению леммы.
+\end{document}
