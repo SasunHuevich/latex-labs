@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{mathtools}
+\usepackage[english, russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A, T1]{fontenc}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{geometry}
+\geometry{
+a4paper,
+landscape,
+left=5mm
+}
+\setlength{\parindent}{0pt}
+\author{Петров Иван Алексеевич }
+\date{\today}
+
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\newcommand{\specialcell}[2][c]{%
+  \begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{document}
+\begin{center}
+
+\begin{tabular}{|l|l|l|l|l|l|c|c|c|c|l|c|c|c|c|l|l|l|l|}
+\hline
+\multirow{2}{*}{\textbf{№ п/п}} & \multicolumn{3}{c|}{\multirow{2}{*}{{\textbf{ФИО участника}}}} & \multirow{2}{*}{\specialcell{\textbf{Муниципальное} \\[-7pt] \textbf{образование}}} & \multirow{2}{*}{\textbf{Класс}} & \multicolumn{5}{c|}{{\textbf{\RNumb{1} тур}}} & \multicolumn{5}{c|}{{\textbf{\RNumb{2} тур}}} & \multirow{2}{*}{\textbf{Итого}} & \multirow{2}{*}{\textbf{\,\, Призер}}\\
+\cline{7-16}
+ & \multicolumn{3}{c|}{} & & & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{Итого} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{Общий балл} & &\\
+\hline
+1 & Иванов &  Иван & Иванович & г.Иркутск & 10 & 90 & 100 & 50 & & 240 & 100 & 96 & & 24 & 220 & 460 & Победитель\\
+\hline
+2 & Петров & Петр & Петрович & г. Усть-Илимск & 10 & 55 & 100 & 25 & 18 & 198 & 100 & 100 & 0 & 24 & 224 & 422 & Призер \\
+\hline
+3 & Сергеев &  Сергей & Сергреевич & Ангарское МО & 10 & 50 & 100 & 55 & & 205 & 100 & 70 & 10 & & 180 & 385 & Призер\\
+\hline
+4 & Андреев & Андрей & Андреевич & г.Иркутск & 10 & 35 & 100 & 50 & & 185 & 100 & 82 & & & 182 & 367 &\\
+\hline
+\end{tabular}
+\end{center}
+\end{document}
